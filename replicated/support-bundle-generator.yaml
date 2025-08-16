@@ -1,0 +1,20 @@
+apiVersion: kots.io/v1beta2
+kind: HelmChart
+metadata:
+  name: support-bundle-generator
+spec:
+  chart:
+    name: support-bundle-generator
+    chartVersion: 0.1.12
+  releaseName: support-bundle-generator
+  namespace: support-bundle-generator
+  weight: -10
+
+  values: {}
+ 
+  builder:
+    supportBundle:
+      image:
+        registry: ghcr.io
+        repository: crdant/replicated-toolkit
+     

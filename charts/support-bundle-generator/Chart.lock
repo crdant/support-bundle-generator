@@ -1,0 +1,6 @@
+dependencies:
+- name: replicated
+  repository: oci://chart.slackernews.io/library
+  version: 1.7.1
+digest: sha256:8fdceaf0e63c196eda0f763d95e8633783186417ae06ad1abea6d84b42180b12
+generated: "2025-08-15T18:29:54.44788-04:00"

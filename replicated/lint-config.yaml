@@ -1,0 +1,16 @@
+apiVersion: kots.io/v1beta1
+kind: LintConfig
+metadata:
+  name: openhands-lint-config
+spec:
+  rules:
+    - name: "nonexistent-status-informer-object"
+      level: "off"
+    - name: "application-statusInformers"
+      level: "off"
+    - name: "preflight-spec"
+      level: "off"
+    - name: "troubleshoot-spec"
+      level: "off"
+    - name: "config-spec"
+      level: "off"

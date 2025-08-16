@@ -1,0 +1,10 @@
+apiVersion: kots.io/v1beta1
+kind: Application
+metadata:
+  name: support-bundle-generator
+spec:
+  title: Support Bundle Generator
+  icon: https://avatars.githubusercontent.com/u/25406560?s=200&v=4 
+  
+  additionalNamespaces:
+    - support-bundle-generator

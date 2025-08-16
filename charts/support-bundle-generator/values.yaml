@@ -1,0 +1,26 @@
+supportBundle:
+  image:
+    registry: ghcr.io
+    repository: crdant/replicated-toolkit
+    pullPolicy: IfNotPresent
+    tag: "latest"
+  
+  resources:
+    requests:
+      memory: "128Mi"
+      cpu: "100m"
+
+serviceAccount:
+  create: true
+  automount: true
+  annotations: {}
+  name: ""
+
+rbac:
+  create: true
+
+imagePullSecrets: []
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

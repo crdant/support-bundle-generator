@@ -1,0 +1,47 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "support-bundle-generator.fullname" . }}-job-{{ randAlphaNum 5 | lower }}
+  labels:
+    {{- include "support-bundle-generator.labels" . | nindent 4 }}
+    app.kubernetes.io/component: job
+spec:
+  template:
+    metadata:
+      labels:
+        {{- include "support-bundle-generator.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: job
+    spec:
+      restartPolicy: Never
+      serviceAccountName: {{ include "support-bundle-generator.serviceAccountName" . }}
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+      - name: support-bundle
+        image: "{{ .Values.supportBundle.image.registry }}/{{ .Values.supportBundle.image.repository }}:{{ .Values.supportBundle.image.tag }}"
+        imagePullPolicy: {{ .Values.supportBundle.image.pullPolicy }}
+        command:
+        - /bin/bash
+        - -c
+        - |
+          kubectl support-bundle --load-cluster-specs --output support-bundle.tar.gz
+          curl -X POST -H "Content-Type: application/gzip" \
+            -H "Authorization: {{ .Values.global.replicated.licenseID }}" \
+            --data-binary @support-bundle.tar.gz \
+            {{ .Values.replicated.replicatedAppEndpoint }}/supportbundle/upload/support-bundle-example
+        resources:
+          {{- toYaml .Values.supportBundle.resources | nindent 10 }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
