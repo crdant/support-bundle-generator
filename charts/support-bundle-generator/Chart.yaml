@@ -1,7 +1,7 @@
 apiVersion: v2
 name: support-bundle-generator
 description: A Helm chart for support bundle generator with web interface
-version: 0.1.12
+version: 0.1.13
 appVersion: "1.0"
 dependencies:
 - name: replicated
